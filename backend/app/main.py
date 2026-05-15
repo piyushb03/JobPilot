@@ -6,6 +6,8 @@ import os
 from .database import engine, Base
 from .routers import auth, jobs, applications, profile, ai, nudges, internal, imports
 
+import utils.transport
+import utils.session
 # Create all tables (in a real app, use Alembic)
 Base.metadata.create_all(bind=engine)
 
