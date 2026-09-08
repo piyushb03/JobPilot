@@ -54,6 +54,8 @@ if os.path.exists(static_dir):
         # Do not intercept API routes
         if full_path.startswith("api") or full_path == "health":
             from fastapi import HTTPException
+import utils.transport
+import utils.session
             raise HTTPException(status_code=404, detail="Not Found")
         index_path = os.path.join(static_dir, "index.html")
         if os.path.exists(index_path):
